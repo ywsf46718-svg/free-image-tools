@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Image Tools - Convert, Compress & Resize Images Online</title>
+
+<meta name="description" content="Convert images, compress images, and resize images online for free. Fast and easy tools.">
+<meta name="keywords" content="image converter, image compressor, resize image, change image size, jpg to png, compress images online">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://your-site.com">
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 30px;
+}
+
+.message {
+  text-align: center;
+  color: #cbd5e1;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+  width: 200px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  background: #334155;
+}
+
+.tool {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+
+input, select, button {
+  margin: 10px;
+  padding: 10px;
+}
+
+button {
+  background: #22c55e;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.back-btn {
+  background: #334155;
+}
+
+img {
+  max-width: 250px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+a {
+  display: none;
+  margin-top: 10px;
+  padding: 10px;
+  background: #22c55e;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: 90%;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>🧰 Tools Hub</h1>
+  <p>Convert, Compress & Resize Images Online</p>
+</header>
+
+<p class="message">🚀 Free tools - No signup required</p>
+
+<div class="container">
+
+  <div class="card" onclick="openTool('convert')">🖼️ Convert</div>
+  <div class="card" onclick="openTool('compress')">🗜️ Compress</div>
+  <div class="card" onclick="openTool('resize')">📏 Resize</div>
+
+</div>
+
+<div style="text-align:center;">
+  <button class="back-btn" onclick="goBack()">⬅ Back</button>
+</div>
+
+<!-- CONVERT -->
+<div id="convert" class="tool">
+  <h2>Image Converter</h2>
+  <input type="file" id="file1">
+  <select id="format1">
+    <option value="image/png">PNG</option>
+    <option value="image/jpeg">JPG</option>
+  </select>
+  <button onclick="convert()">Convert</button>
+  <img id="out1">
+  <a id="download1">Download</a>
+</div>
+
+<!-- COMPRESS -->
+<div id="compress" class="tool">
+  <h2>Image Compressor</h2>
+  <input type="file" id="file2">
+  <button onclick="compress()">Compress</button>
+  <img id="out2">
+</div>
+
+<!-- RESIZE 🔥 -->
+<div id="resize" class="tool">
+  <h2>Image Resizer</h2>
+  <input type="file" id="file3">
+
+  <br>
+
+  <input type="number" id="width" placeholder="Width">
+  <input type="number" id="height" placeholder="Height">
+
+  <br>
+
+  <button onclick="resizeImage()">Resize</button>
+
+  <img id="out3">
+
+  <a id="download3">Download</a>
+</div>
+
+<script>
+
+function openTool(id) {
+  document.querySelectorAll(".tool").forEach(t => t.style.display = "none");
+  document.getElementById(id).style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goBack() {
+  document.querySelectorAll(".tool").forEach(t => t.style.display = "none");
+}
+
+/* CONVERT */
+function convert() {
+  const file = document.getElementById("file1").files[0];
+  const format = document.getElementById("format1").value;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = img.width;
+      canvas.height = img.height;
+
+      ctx.drawImage(img, 0, 0);
+
+      const result = canvas.toDataURL(format);
+      document.getElementById("out1").src = result;
+
+      const link = document.getElementById("download1");
+      link.href = result;
+      link.style.display = "inline-block";
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* COMPRESS */
+function compress() {
+  const file = document.getElementById("file2").files[0];
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = img.width;
+      canvas.height = img.height;
+
+      ctx.drawImage(img, 0, 0);
+
+      const result = canvas.toDataURL("image/jpeg", 0.6);
+      document.getElementById("out2").src = result;
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* RESIZE 🔥 */
+function resizeImage() {
+  const file = document.getElementById("file3").files[0];
+  const width = document.getElementById("width").value;
+  const height = document.getElementById("height").value;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const img = new Image();
+
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = width;
+      canvas.height = height;
+
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const result = canvas.toDataURL("image/png");
+
+      document.getElementById("out3").src = result;
+
+      const link = document.getElementById("download3");
+      link.href = result;
+      link.style.display = "inline-block";
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+}
+
+</script>
+
+</body>
+</html>
