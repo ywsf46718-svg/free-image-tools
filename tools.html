@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Tools — Convert, Compress & Resize | Tools Hub</title>
+  <meta name="description" content="Free online tools to convert, compress, and resize images. Supports JPG, PNG, and WebP. No upload needed.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#080c14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">Tools<strong>Hub</strong></span>
+    </a>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="tools.html" class="active">Tools</a></li>
+    </ul>
+  </nav>
+
+  <!-- TOOLS PAGE HEADER -->
+  <div class="page-header">
+    <div class="section-label">Image Tools</div>
+    <h1>Choose a Tool</h1>
+    <p>All tools run in your browser — private, fast, and free.</p>
+  </div>
+
+  <!-- TAB NAVIGATION -->
+  <div class="tabs-wrapper">
+    <div class="tabs" role="tablist">
+      <button class="tab active" onclick="switchTab('convert')" role="tab" aria-selected="true" id="tab-convert">🖼️ Convert</button>
+      <button class="tab" onclick="switchTab('compress')" role="tab" aria-selected="false" id="tab-compress">🗜️ Compress</button>
+      <button class="tab" onclick="switchTab('resize')" role="tab" aria-selected="false" id="tab-resize">📐 Resize</button>
+    </div>
+  </div>
+
+  <!-- LOADING SPINNER -->
+  <div id="spinner" class="spinner-overlay hidden">
+    <div class="spinner"></div>
+    <p>Processing…</p>
+  </div>
+
+  <!-- ===== CONVERT TOOL ===== -->
+  <section id="convert" class="tool-panel active" aria-labelledby="tab-convert">
+    <div class="tool-container">
+      <div class="tool-header">
+        <h2>Image Converter</h2>
+        <p>Convert your image to JPG, PNG, or WebP format.</p>
+      </div>
+
+      <div class="drop-zone" id="dropzone1" onclick="document.getElementById('file1').click()">
+        <input type="file" id="file1" accept="image/*" onchange="handleFileSelect('file1','dropzone1')">
+        <div class="drop-content">
+          <div class="drop-icon">📂</div>
+          <p class="drop-text">Drag &amp; drop image here or <span class="drop-link">browse</span></p>
+          <p class="drop-hint">JPG, PNG, WebP supported</p>
+        </div>
+        <div class="drop-preview hidden" id="preview1">
+          <img id="previewImg1" alt="Preview">
+          <span class="drop-filename" id="filename1"></span>
+        </div>
+      </div>
+
+      <div class="tool-options">
+        <label class="option-label">Output Format</label>
+        <div class="format-buttons" id="formatBtns">
+          <button class="format-btn active" onclick="selectFormat(this,'image/png')">PNG</button>
+          <button class="format-btn" onclick="selectFormat(this,'image/jpeg')">JPG</button>
+          <button class="format-btn" onclick="selectFormat(this,'image/webp')">WebP</button>
+        </div>
+        <input type="hidden" id="format1" value="image/png">
+      </div>
+
+      <button class="btn btn-primary btn-run" onclick="convertImage()">Convert Image</button>
+
+      <div class="result-area hidden" id="result1">
+        <div class="result-header">
+          <h3>Result</h3>
+          <a id="download1" class="btn btn-download" download="converted-image">⬇ Download</a>
+        </div>
+        <img id="out1" class="result-img" alt="Converted image">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPRESS TOOL ===== -->
+  <section id="compress" class="tool-panel" aria-labelledby="tab-compress">
+    <div class="tool-container">
+      <div class="tool-header">
+        <h2>Image Compressor</h2>
+        <p>Reduce image file size while controlling quality.</p>
+      </div>
+
+      <div class="drop-zone" id="dropzone2" onclick="document.getElementById('file2').click()">
+        <input type="file" id="file2" accept="image/*" onchange="handleFileSelect('file2','dropzone2')">
+        <div class="drop-content">
+          <div class="drop-icon">📂</div>
+          <p class="drop-text">Drag &amp; drop image here or <span class="drop-link">browse</span></p>
+          <p class="drop-hint">JPG, PNG, WebP supported</p>
+        </div>
+        <div class="drop-preview hidden" id="preview2">
+          <img id="previewImg2" alt="Preview">
+          <span class="drop-filename" id="filename2"></span>
+        </div>
+      </div>
+
+      <div class="tool-options">
+        <label class="option-label" for="quality">Quality: <strong id="qualityVal">70%</strong></label>
+        <input type="range" id="quality" min="10" max="100" value="70" class="slider" oninput="document.getElementById('qualityVal').textContent=this.value+'%'">
+      </div>
+
+      <button class="btn btn-primary btn-run" onclick="compressImage()">Compress Image</button>
+
+      <div class="result-area hidden" id="result2">
+        <div class="result-header">
+          <h3>Result</h3>
+          <a id="download2" class="btn btn-download" download="compressed-image.jpg">⬇ Download</a>
+        </div>
+        <div class="size-info" id="sizeInfo">
+          <div class="size-box">
+            <span class="size-label">Original</span>
+            <strong id="originalSize">—</strong>
+          </div>
+          <div class="size-arrow">→</div>
+          <div class="size-box">
+            <span class="size-label">Compressed</span>
+            <strong id="compressedSize">—</strong>
+          </div>
+          <div class="size-box saved">
+            <span class="size-label">Saved</span>
+            <strong id="savedPercent">—</strong>
+          </div>
+        </div>
+        <img id="out2" class="result-img" alt="Compressed image">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESIZE TOOL ===== -->
+  <section id="resize" class="tool-panel" aria-labelledby="tab-resize">
+    <div class="tool-container">
+      <div class="tool-header">
+        <h2>Image Resizer</h2>
+        <p>Set exact pixel dimensions with optional aspect ratio lock.</p>
+      </div>
+
+      <div class="drop-zone" id="dropzone3" onclick="document.getElementById('file3').click()">
+        <input type="file" id="file3" accept="image/*" onchange="handleFileSelect('file3','dropzone3','resize')">
+        <div class="drop-content">
+          <div class="drop-icon">📂</div>
+          <p class="drop-text">Drag &amp; drop image here or <span class="drop-link">browse</span></p>
+          <p class="drop-hint">JPG, PNG, WebP supported</p>
+        </div>
+        <div class="drop-preview hidden" id="preview3">
+          <img id="previewImg3" alt="Preview">
+          <span class="drop-filename" id="filename3"></span>
+        </div>
+      </div>
+
+      <div class="tool-options">
+        <div class="dimension-row">
+          <div class="dim-group">
+            <label class="option-label" for="width">Width (px)</label>
+            <input type="number" id="width" placeholder="e.g. 800" min="1" oninput="syncAspect('width')">
+          </div>
+          <div class="lock-btn-wrap">
+            <button class="lock-btn active" id="lockBtn" onclick="toggleAspectLock()" title="Lock aspect ratio">🔗</button>
+          </div>
+          <div class="dim-group">
+            <label class="option-label" for="height">Height (px)</label>
+            <input type="number" id="height" placeholder="e.g. 600" min="1" oninput="syncAspect('height')">
+          </div>
+        </div>
+        <p class="original-dims" id="originalDims"></p>
+      </div>
+
+      <button class="btn btn-primary btn-run" onclick="resizeImage()">Resize Image</button>
+
+      <div class="result-area hidden" id="result3">
+        <div class="result-header">
+          <h3>Result</h3>
+          <a id="download3" class="btn btn-download" download="resized-image.png">⬇ Download</a>
+        </div>
+        <img id="out3" class="result-img" alt="Resized image">
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Tools<strong>Hub</strong></span>
+      </a>
+      <p>Free browser-based image tools. No signup. No server uploads.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="tools.html">Tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
